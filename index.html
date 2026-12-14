@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Energy Home - Website monitoring dan analisis konsumsi energi listrik rumah tangga.">
+  <title>Smart Energy Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Smart Energy Home">
+        <span class="brand-mark">⚡</span>
+        <span><strong>smart energy</strong><small>HOME</small></span>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="appliances"><span>▤</span> Peralatan Saya</button>
+        <button class="nav-link" data-page="analysis"><span>▥</span> Analisis Energi</button>
+        <button class="nav-link" data-page="cost"><span>◉</span> Estimasi Biaya</button>
+        <button class="nav-link" data-page="recommendations"><span>✧</span> Rekomendasi</button>
+        <button class="nav-link" data-page="assistant"><span>◌</span> AI Assistant <em>NEW</em></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-tip">
+          <div class="tip-icon">☀</div>
+          <strong>Energi lebih bijak</strong>
+          <p>Kenali penggunaan listrikmu, mulai kebiasaan hemat dari rumah.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">SE</div>
+          <div><strong>Pengguna Rumah</strong><small>Personal workspace</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="status-dot"></span><span class="top-status">Mode simulasi</span>
+          <div class="top-avatar">SE</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading">
+            <div><div class="eyebrow">RINGKASAN ENERGI</div><h1>Dashboard</h1><p>Pantau penggunaan energi listrik rumah tanggamu.</p></div>
+            <button class="btn btn-primary" data-go="appliances">＋ Kelola Peralatan</button>
+          </div>
+          <div class="welcome-banner">
+            <div><span class="banner-kicker">SMART ENERGY HOME</span><h2>Gunakan energi dengan lebih bijak.</h2><p>Mulai dari memahami berapa banyak listrik yang digunakan setiap hari.</p></div>
+            <div class="banner-art"><div class="sun"></div><div class="house">⌂</div><div class="leaf">✦</div></div>
+          </div>
+          <div class="section-row"><div><h3>Ringkasan penggunaan</h3><p class="muted">Berdasarkan data peralatan yang kamu masukkan.</p></div><span class="period-pill">Estimasi 30 hari</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Energi per hari</span><span class="stat-icon green">ϟ</span></div><strong id="dailyEnergy">0,00 <small>kWh</small></strong><p>Akumulasi seluruh peralatan</p></article>
+            <article class="stat-card"><div class="stat-top"><span>Energi per bulan</span><span class="stat-icon blue">▥</span></div><strong id="monthlyEnergy">0,00 <small>kWh</small></strong><p>Asumsi 30 hari pemakaian</p></article>
+            <article class="stat-card"><div class="stat-top"><span>Estimasi biaya bulanan</span><span class="stat-icon orange">Rp</span></div><strong id="monthlyCost">Rp0</strong><p>Berdasarkan tarif yang diatur</p></article>
+            <article class="stat-card"><div class="stat-top"><span>Peralatan terdaftar</span><span class="stat-icon purple">▣</span></div><strong id="applianceCount">0 <small>alat</small></strong><p>Jumlah unit yang dicatat</p></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3>Penggunaan energi peralatan</h3><p class="muted">Perbandingan konsumsi harian (kWh)</p></div><span class="mini-tag">Harian</span></div><div class="chart-wrap"><canvas id="usageChart" aria-label="Grafik konsumsi energi peralatan"></canvas><div id="chartEmpty" class="chart-empty hidden">Belum ada data untuk ditampilkan.</div></div></article>
+            <article class="panel insight-panel"><div class="panel-heading"><div><h3>Insight penggunaan</h3><p class="muted">Ringkasan otomatis</p></div><span class="sparkle">✧</span></div><div id="topAppliance" class="top-appliance"></div><div class="insight-divider"></div><div class="insight-foot"><span class="insight-check">✓</span><p id="dashboardInsight">Tambahkan data peralatan untuk mendapatkan insight konsumsi energi.</p></div><button class="text-btn" data-go="analysis">Lihat analisis lengkap →</button></article>
+          </div>
+          <div class="section-row"><div><h3>Aktivitas terbaru</h3><p class="muted">Data peralatan yang tercatat di sistem.</p></div><button class="text-btn" data-go="appliances">Lihat semua →</button></div>
+          <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>PERALATAN</th><th>DAYA</th><th>JUMLAH</th><th>DURASI/HARI</th><th>ENERGI/HARI</th></tr></thead><tbody id="dashboardTable"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-appliances">
+          <div class="page-heading"><div><div class="eyebrow">DATA PENGGUNAAN</div><h1>Peralatan Saya</h1><p>Catat peralatan listrik yang digunakan di rumah.</p></div><button class="btn btn-primary" id="openAdd">＋ Tambah Peralatan</button></div>
+          <div class="notice"><span>ⓘ</span><p>Masukkan daya sesuai label spesifikasi peralatan. Durasi pemakaian merupakan perkiraan rata-rata dalam satu hari.</p></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Daftar peralatan</h3><p class="muted">Data akan tersimpan di browser perangkat ini.</p></div><span class="mini-tag" id="listCount">0 peralatan</span></div><div class="table-scroll"><table><thead><tr><th>PERALATAN</th><th>DAYA (W)</th><th>JUMLAH</th><th>JAM/HARI</th><th>ENERGI/HARI</th><th>AKSI</th></tr></thead><tbody id="applianceTable"></tbody></table></div><div id="emptyAppliances" class="empty-state hidden"><div>▤</div><strong>Belum ada peralatan</strong><p>Tambahkan peralatan untuk mulai menghitung konsumsi listrik.</p><button class="btn btn-primary" id="emptyAdd">Tambah peralatan</button></div></div>
+          <div class="form-card"><div><h3>Pengaturan tarif listrik</h3><p class="muted">Masukkan tarif listrik sesuai golongan pelangganmu.</p></div><div class="tariff-control"><label for="tariffInput">Tarif listrik (Rp/kWh)</label><div class="input-suffix"><span>Rp</span><input type="number" id="tariffInput" min="0" step="1" value="415"></div><button class="btn btn-secondary" id="saveTariff">Simpan tarif</button></div><small class="helper">Nilai awal Rp415/kWh hanya contoh simulasi. Ganti sesuai tarif yang ingin digunakan.</small></div>
+        </section>
+
+        <section class="page" id="page-analysis">
+          <div class="page-heading"><div><div class="eyebrow">PEMAHAMAN KONSUMSI</div><h1>Analisis Energi</h1><p>Kenali peralatan yang paling banyak menggunakan energi.</p></div><span class="period-pill">Perhitungan harian</span></div>
+          <div class="stats-grid two-stats"><article class="stat-card"><div class="stat-top"><span>Total energi harian</span><span class="stat-icon green">ϟ</span></div><strong id="analysisDaily">0,00 <small>kWh</small></strong><p>Total konsumsi semua peralatan</p></article><article class="stat-card"><div class="stat-top"><span>Kontributor terbesar</span><span class="stat-icon orange">↗</span></div><strong class="text-value" id="analysisTop">-</strong><p id="analysisTopShare">Belum ada data</p></article></div>
+          <div class="dashboard-grid analysis-grid"><article class="panel"><div class="panel-heading"><div><h3>Komposisi konsumsi</h3><p class="muted">Proporsi energi harian per alat</p></div></div><div class="chart-wrap donut-wrap"><canvas id="shareChart"></canvas><div id="shareEmpty" class="chart-empty hidden">Tambahkan peralatan untuk melihat komposisi.</div></div><div id="legend" class="legend"></div></article><article class="panel"><div class="panel-heading"><div><h3>Peringkat konsumsi</h3><p class="muted">Diurutkan dari terbesar</p></div></div><div id="rankingList" class="ranking-list"></div></article></div>
+          <div class="panel explanation"><h3>Bagaimana membaca hasil analisis?</h3><p>Energi harian dihitung dari daya peralatan, jumlah unit, dan lama pemakaian. Peralatan dengan nilai kWh terbesar merupakan kontributor konsumsi tertinggi pada data yang dimasukkan. Hasil ini membantu menentukan prioritas penghematan, tetapi tidak otomatis berarti peralatan tersebut boros atau rusak.</p></div>
+        </section>
+
+        <section class="page" id="page-cost">
+          <div class="page-heading"><div><div class="eyebrow">PERENCANAAN PENGELUARAN</div><h1>Estimasi Biaya</h1><p>Perkirakan biaya energi berdasarkan pola penggunaan harian.</p></div></div>
+          <div class="cost-hero"><div><span>ESTIMASI BIAYA LISTRIK / BULAN</span><h2 id="costHero">Rp0</h2><p>Asumsi penggunaan selama 30 hari.</p></div><div class="cost-illustration">₿</div></div>
+          <div class="stats-grid two-stats"><article class="stat-card"><div class="stat-top"><span>Konsumsi bulanan</span><span class="stat-icon blue">▥</span></div><strong id="costEnergy">0,00 <small>kWh</small></strong><p>Energi harian × 30 hari</p></article><article class="stat-card"><div class="stat-top"><span>Tarif yang digunakan</span><span class="stat-icon green">Rp</span></div><strong id="costTariff">Rp415</strong><p>Tarif per kWh (dapat diubah)</p></article></div>
+          <div class="panel cost-breakdown"><div class="panel-heading"><div><h3>Rincian estimasi peralatan</h3><p class="muted">Kontribusi biaya setiap peralatan selama 30 hari.</p></div></div><div class="table-scroll"><table><thead><tr><th>PERALATAN</th><th>ENERGI/BULAN</th><th>ESTIMASI BIAYA</th><th>KONTRIBUSI</th></tr></thead><tbody id="costTable"></tbody></table></div></div>
+          <p class="footnote">Estimasi belum tentu sama dengan tagihan aktual. Perhitungan sederhana ini belum memasukkan pajak, biaya administrasi, faktor daya, blok tarif, atau komponen tagihan lain.</p>
+        </section>
+
+        <section class="page" id="page-recommendations">
+          <div class="page-heading"><div><div class="eyebrow">LANGKAH PENGHEMATAN</div><h1>Rekomendasi</h1><p>Saran awal berdasarkan data konsumsi yang kamu masukkan.</p></div><span class="ai-badge">✧ Rule-based analysis</span></div>
+          <div class="recommend-intro"><div class="recommend-icon">✧</div><div><h3>Mulai dari perubahan kecil</h3><p>Rekomendasi dibuat menggunakan aturan sederhana dari data konsumsi, bukan hasil pengukuran langsung.</p></div></div>
+          <div id="recommendationList" class="recommendation-list"></div>
+          <div class="panel note-panel"><strong>Catatan:</strong> Penghematan aktual bergantung pada kondisi peralatan, pola penggunaan, dan perubahan durasi pemakaian. Periksa kenyamanan serta kebutuhan rumah tangga sebelum menerapkan saran.</div>
+        </section>
+
+        <section class="page" id="page-assistant">
+          <div class="page-heading"><div><div class="eyebrow">PENDAMPING ENERGI</div><h1>AI Assistant</h1><p>Tanyakan hal seputar konsumsi dan penghematan energi listrik.</p></div><span class="ai-badge">✧ Assistant preview</span></div>
+          <div class="assistant-layout"><div class="panel chat-panel"><div class="chat-header"><div class="bot-avatar">✧</div><div><strong>Energy Assistant</strong><small><span class="status-dot"></span> Mode demo berbasis aturan</small></div><button id="clearChat" class="icon-btn" title="Hapus percakapan">↻</button></div><div class="chat-messages" id="chatMessages"><div class="message bot"><div class="message-avatar">✧</div><div class="bubble">Halo! Aku Energy Assistant. Aku bisa membantu membaca ringkasan konsumsi listrik dan memberikan saran penghematan berdasarkan data yang kamu masukkan. Coba tanyakan, “Peralatan apa yang paling banyak memakai listrik?”</div></div></div><div class="suggestions"><button class="suggestion">Peralatan apa yang paling boros?</button><button class="suggestion">Bagaimana cara menghemat listrik?</button><button class="suggestion">Berapa estimasi biaya bulanan?</button></div><form id="chatForm" class="chat-input"><input id="chatInput" type="text" placeholder="Tulis pertanyaanmu..." autocomplete="off" aria-label="Pertanyaan untuk Energy Assistant"><button class="send-btn" type="submit" aria-label="Kirim">➤</button></form><p class="chat-disclaimer">Versi ini menggunakan respons otomatis berbasis aturan, belum terhubung ke model AI eksternal.</p></div><aside class="assistant-side"><div class="panel"><h3>Data yang dapat dibaca</h3><div class="data-point"><span>Total energi harian</span><strong id="chatDaily">0 kWh</strong></div><div class="data-point"><span>Estimasi bulanan</span><strong id="chatMonthlyCost">Rp0</strong></div><div class="data-point"><span>Jumlah peralatan</span><strong id="chatCount">0</strong></div><div class="data-point"><span>Peralatan tertinggi</span><strong id="chatTop">-</strong></div></div><div class="panel privacy-card"><span class="privacy-icon">⌑</span><strong>Privasi data</strong><p>Data demo disimpan di browser perangkat ini. Jangan masukkan informasi pribadi atau data sensitif ke dalam percakapan.</p></div></aside></div>
+        </section>
+
+        <footer class="footer"><span>© 2026 Smart Energy Home</span><span>Built for smarter household energy use</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="applianceModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">DATA PERALATAN</div><h2 id="modalTitle">Tambah Peralatan</h2></div><button class="icon-btn" id="closeModal" aria-label="Tutup">×</button></div>
+      <form id="applianceForm">
+        <input type="hidden" id="editId">
+        <label>Nama peralatan<input id="deviceName" type="text" maxlength="45" placeholder="Contoh: Kipas angin" required></label>
+        <div class="form-grid"><label>Daya (Watt)<input id="devicePower" type="number" min="0.1" step="0.1" placeholder="Contoh: 50" required></label><label>Jumlah unit<input id="deviceQty" type="number" min="1" max="999" step="1" value="1" required></label></div>
+        <label>Durasi pemakaian (jam/hari)<input id="deviceHours" type="number" min="0" max="24" step="0.1" placeholder="Contoh: 8" required></label>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Batal</button><button type="submit" class="btn btn-primary">Simpan Peralatan</button></div>
+        <p class="helper">Durasi maksimum 24 jam per hari. Gunakan titik untuk angka desimal, misalnya 2.5.</p>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
